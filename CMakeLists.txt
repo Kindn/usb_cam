@@ -55,8 +55,13 @@ ament_export_libraries(${PROJECT_NAME})
 ament_auto_add_library(${PROJECT_NAME}_node SHARED
   src/usb_cam_node.cpp
 )
+ament_auto_add_library(stereo_${PROJECT_NAME}_node SHARED
+  src/stereo_usb_cam_node.cpp
+)
 
 target_link_libraries(${PROJECT_NAME}_node
+  ${PROJECT_NAME})
+target_link_libraries(stereo_${PROJECT_NAME}_node
   ${PROJECT_NAME})
 
 ## Use node to generate an executable
@@ -64,9 +69,14 @@ rclcpp_components_register_node(${PROJECT_NAME}_node
   PLUGIN "usb_cam::UsbCamNode"
   EXECUTABLE ${PROJECT_NAME}_node_exe
 )
+rclcpp_components_register_node(stereo_${PROJECT_NAME}_node
+  PLUGIN "usb_cam::StereoUsbCamNode"
+  EXECUTABLE stereo_${PROJECT_NAME}_node_exe
+)
 
 # To fix `DSO missing from command line` error with clang
 target_link_libraries(${PROJECT_NAME}_node_exe stdc++)
+target_link_libraries(stereo_${PROJECT_NAME}_node_exe stdc++)
 
 if(SANITIZE)
   target_compile_options(${PROJECT_NAME} PUBLIC -fsanitize=address -fsanitize=leak)
@@ -74,6 +84,9 @@ if(SANITIZE)
   target_compile_options(${PROJECT_NAME}_node PUBLIC -fsanitize=address -fsanitize=leak)
   target_link_libraries(${PROJECT_NAME}_node -fsanitize=address -fsanitize=leak)
   target_link_libraries(${PROJECT_NAME}_node_exe -fsanitize=address -fsanitize=leak)
+  target_compile_options(stereo_${PROJECT_NAME}_node PUBLIC -fsanitize=address -fsanitize=leak)
+  target_link_libraries(stereo_${PROJECT_NAME}_node -fsanitize=address -fsanitize=leak)
+  target_link_libraries(stereo_${PROJECT_NAME}_node_exe -fsanitize=address -fsanitize=leak)
 endif()
 
 if(BUILD_TESTING)
@@ -104,6 +117,7 @@ install(
 install(TARGETS
   ${PROJECT_NAME}
   ${PROJECT_NAME}_node
+  stereo_${PROJECT_NAME}_node
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib
   RUNTIME DESTINATION lib

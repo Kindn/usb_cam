@@ -410,7 +410,7 @@ bool StereoUsbCamNode::take_and_send_image() {
     m_left_image_msg->width = m_camera->get_image_width() / 2;
     m_left_image_msg->height = m_camera->get_image_height();
     m_left_image_msg->encoding = m_camera->get_pixel_format()->ros();
-    m_left_image_msg->step = m_camera->get_image_step();
+    m_left_image_msg->step = m_camera->get_image_step() / 2;
     if (m_left_image_msg->step == 0) {
       // Some formats don't have a linesize specified by v4l2
       // Fall back to manually calculating it step = size / height
@@ -422,7 +422,7 @@ bool StereoUsbCamNode::take_and_send_image() {
     m_right_image_msg->width = m_camera->get_image_width() / 2;
     m_right_image_msg->height = m_camera->get_image_height();
     m_right_image_msg->encoding = m_camera->get_pixel_format()->ros();
-    m_right_image_msg->step = m_camera->get_image_step();
+    m_right_image_msg->step = m_camera->get_image_step() / 2;
     if (m_right_image_msg->step == 0) {
       // Some formats don't have a linesize specified by v4l2
       // Fall back to manually calculating it step = size / height

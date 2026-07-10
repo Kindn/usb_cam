@@ -1,0 +1,24 @@
+/**:
+  ros__parameters:
+    half_roi_height: 25
+    topic_image_left: "/camera/image_raw/left"
+    topic_image_right: "/camera/image_raw/right"
+    depth_filter_params:
+      max_abs_depth_diff: 0.15
+      min_depth: 0.3
+      max_depth: 3.0
+    stereo_matcher_params:
+      sgbm_min_disp: 1
+      sgbm_num_disps: 128
+      sgbm_block_size: 21
+      sgbm_p1: 800
+      sgbm_p2: 1200
+      sgbm_disp_12_max_diff: 2
+      sgbm_prefilter_cap: 31
+      sgbm_uniqueness_ratio: 20
+      sgbm_speckle_window_size: 1
+      sgbm_speckle_range: 1
+      sgbm_mode: "sgbm"
+      filter_disp_map: true
+      wls_lambda: 200.0
+      wls_sigma: 1.2
